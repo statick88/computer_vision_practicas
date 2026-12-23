@@ -28,7 +28,7 @@ La práctica de S06 se trata como ejercicio guiado, sin un L05 propio (L05 corre
 
 **Fuente:** `modulos/modulo1/sesion1.qmd` — «Práctica guiada (Laboratorio)», pasos 1–6; «Práctica independiente / Desafío Anti-IA» y «Autoevaluación formativa».
 
-**Ejemplo y práctica:** Imagina que debes contar piezas claras sobre una bandeja oscura. Inspecciona la escena guiada de 300 × 420 con dos círculos, un rectángulo y un triángulo; revisa BGR/RGB, gris y HSV, incluido el recuadro rojo de la demostración. Compara traslación, rotación e interpolación; contrasta el error absoluto medio de los filtros en los ejemplos de ruido gaussiano y sal y pimienta, y compara ecualización global con CLAHE. Después aplica Otsu, apertura y cierre y contrasta los contornos antes y después del filtro de área. Compara el conteo con los cuatro objetos dibujados y prueba núcleos de `(3, 3)` y `(11, 11)`: ¿qué ocurre con el círculo pequeño?
+**Ejemplo y práctica:** Imagina que debes contar piezas claras sobre una bandeja oscura. Inspecciona la escena guiada de 300 × 420 con dos círculos, un rectángulo y un triángulo; revisa BGR/RGB, gris y HSV, incluido el recuadro rojo de la demostración. Compara traslación, rotación e interpolación; usa el ejemplo de la etiqueta de S01 para contrastar un recorte con la rectificación de perspectiva mediante cuatro esquinas conocidas; contrasta el error absoluto medio de los filtros en los ejemplos de ruido gaussiano y sal y pimienta, y compara ecualización global con CLAHE. Después aplica Otsu, apertura y cierre y contrasta los contornos antes y después del filtro de área. Compara el conteo con los cuatro objetos dibujados y prueba núcleos de `(3, 3)` y `(11, 11)`: ¿qué ocurre con el círculo pequeño?
 
 **Nota de la consigna:** el desafío fija ≥90 % de exactitud en el conteo total y en la clasificación por forma, pero no define cómo agregar la exactitud entre escenas o clases. Conserva el detalle por imagen y declara cómo calculaste cualquier resumen, sin tratarlo como regla oficial. El desafío no es el ejemplo de cuatro objetos ni la entrega de L01. Usa solo OpenCV clásico para el procesamiento: sin redes, modelos preentrenados, APIs de visión, código de referencia copiado ni IA generativa para programar.
 
@@ -60,11 +60,11 @@ La práctica de S06 se trata como ejercicio guiado, sin un L05 propio (L05 corre
 | Desafío: conclusiones | Elección justificada del algoritmo | La recomendación se apoya en las mediciones, no solo en el aspecto del polígono. | No indicado |
 | Desafío: evaluación de fallos | Análisis de al menos dos condiciones de fallo | Evidencia, causa técnica y mejora concreta. | No indicado |
 
-## S03 — Redes y descenso de gradiente
+## S03 — Deep Learning: DNN, Gradient Descent y Backpropagation
 
 **Fuente:** `modulos/modulo2/sesion3.qmd` — «Práctica guiada (Laboratorio)», pasos 1–7; «Práctica independiente / Desafío Anti-IA» y «Autoevaluación formativa».
 
-**Ejemplo y práctica:** Clasifica puntos de un círculo interior y un anillo exterior, un problema que no se resuelve trazando una recta. Visualiza los datos y separa 80 % para entrenamiento y 20 % para prueba en el ejemplo. Antes de entrenar la red de dos capas en NumPy, compara los gradientes analíticos con diferencias finitas en el subconjunto de 40 ejemplos; el punto de control es un error relativo máximo menor que `1e-5`. Compara las curvas de pérdida y las fronteras de decisión con SGD y momentum. Después contrasta el ciclo con `autograd` en PyTorch (SGD, momentum y Adam); distingue las diferencias de implementación de las de inicialización y orden de los lotes. PyTorch pertenece al ejemplo guiado, no al desafío ni a su verificación manual. El laboratorio de enlace es L03, compartido con S04.
+**Ejemplo y práctica:** Clasifica puntos de un círculo interior y un anillo exterior, un problema que no se resuelve trazando una recta. Visualiza los datos y separa 70 % para entrenamiento, 15 % para validación y 15 % para prueba. Compara alternativas en validación y evalúa en prueba solo el modelo elegido. Antes de entrenar la red de dos capas en NumPy, compara los gradientes analíticos con diferencias finitas en el subconjunto de 40 ejemplos; el punto de control es un error relativo máximo menor que `1e-5`. Compara las curvas de pérdida y las fronteras de decisión con SGD y momentum. Después contrasta el ciclo con `autograd` en PyTorch (SGD, momentum y Adam); distingue las diferencias de implementación de las de inicialización y orden de los lotes. PyTorch pertenece al ejemplo guiado, no al desafío ni a su verificación manual. El laboratorio de enlace es L03, compartido con S04.
 
 **Matriz de entrega:**
 
@@ -75,11 +75,11 @@ La práctica de S06 se trata como ejercicio guiado, sin un L05 propio (L05 corre
 | Desafío: red | Código de la red de dos capas, ReLU, softmax y entropía cruzada | Pase hacia delante y retropropagación analítica de todos los parámetros en NumPy puro: sin frameworks, scikit-learn, autograd ni código generado con IA. | No indicado |
 | Desafío: verificación | Comparación con diferencias finitas | Informa el error relativo máximo en una muestra pequeña y contrástalo con `1e-5` (debe ser menor). | No indicado |
 | Desafío: optimización | Implementaciones e historial de pérdidas | SGD, SGD con momentum y Adam con corrección de sesgo desde cero; pérdida de entrenamiento y validación en cada época. | No indicado |
-| Desafío: tablas comparativas | Tabla de experimentos por optimizador y tasa | Al menos tres tasas de aprendizaje por optimizador; exactitud de validación y prueba, época de convergencia y estabilidad (pérdida final). | No indicado |
+| Desafío: tablas comparativas | Tabla de experimentos por optimizador y tasa | Al menos tres tasas de aprendizaje por optimizador; exactitud de validación, época de convergencia y estabilidad (pérdida final de validación). Reporta aparte la exactitud de prueba del único modelo elegido, sin reentrenarlo. | No indicado |
 | Desafío: gráficas | Gráficas del experimento y frontera del mejor modelo | Frontera de decisión y explicación propia de por qué la red separa los datos. | No indicado |
 | Desafío: conclusión | Media página | Elección de optimizador y tasa de aprendizaje respaldada por los resultados. | No indicado |
 
-## S04 — Diseño y entrenamiento de CNN
+## S04 — Diseño y Entrenamiento de Redes Neuronales Convolucionales (CNN)
 
 **Fuente:** `modulos/modulo2/sesion4.qmd` — «Práctica guiada (Laboratorio)», pasos 1–7; «Práctica independiente / Desafío Anti-IA» y «Autoevaluación formativa».
 
@@ -93,10 +93,10 @@ La práctica de S06 se trata como ejercicio guiado, sin un L05 propio (L05 corre
 |---|---|---|---|
 | Práctica guiada | Inspección de lotes, curvas, matriz de confusión y comparación de regularización | Entrenamiento y evaluación separados; lectura de la brecha y de los errores por clase. | Formativa |
 | Desafío: hipótesis | Al menos cuatro hipótesis en el cuaderno | Cada hipótesis anticipa un efecto y da una razón técnica comprobable. | No indicado |
-| Desafío: código y experimentos | Código y tabla con un experimento por hipótesis | Misma partición, semilla y número de épocas; cambia solo la variable estudiada. Reporta exactitud de entrenamiento, validación y prueba, y contrasta la mejora en validación con la meta de ≥5 puntos porcentuales sobre el modelo base. Sin pesos preentrenados, AutoML, código generado con IA ni arquitectura copiada sin justificación. | No indicado |
+| Desafío: código y experimentos | Código y tabla con un experimento por hipótesis | Misma partición, semilla y número de épocas; cambia solo la variable estudiada. Compara exactitud de entrenamiento y validación; reserva prueba para una evaluación final del checkpoint seleccionado, sin reentrenar. Contrasta la mejora en validación con la meta de ≥5 puntos porcentuales sobre el modelo base. Sin pesos preentrenados, AutoML, código generado con IA ni arquitectura copiada sin justificación. | No indicado |
 | Desafío: gráficas comparativas | Figuras comparativas en el cuaderno | Cada comparación identifica el modelo base y el cambio probado. | No indicado |
-| Desafío: matriz de confusión | Matriz del mejor modelo | Distingue etiquetas reales de predicciones y muestra qué clases se confunden. | No indicado |
-| Desafío: análisis de errores | Al menos dos fallos concretos | Imagen, etiqueta real, predicción e hipótesis que explique cada error. | No indicado |
+| Desafío: matriz de confusión | Matriz del mejor modelo en validación | Distingue etiquetas reales de predicciones y muestra qué clases se confunden. | No indicado |
+| Desafío: análisis de errores | Al menos dos fallos concretos en validación | Imagen, etiqueta real, predicción e hipótesis que explique cada error. | No indicado |
 | Desafío: varianza | Repeticiones del modelo base y del mejor | Al menos tres semillas; media y desviación estándar de la exactitud de validación para ambos. | No indicado |
 | Desafío: conclusión | Media página | Justifica qué cambio aportó más y cuál descartarías. | No indicado |
 

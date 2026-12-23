@@ -2,7 +2,7 @@
 
 Las filas **Formativa** sirven para comprobar la práctica guiada; **No indicado** significa que el eBook no asigna un peso a ese entregable. Las filas **Rúbrica** conservan los pesos por criterio del laboratorio: no son notas por archivo ni se suman a las filas de entrega. Para repetir una práctica, registra el entorno y dispositivo, y comprueba la ejecución desde un kernel limpio (`SETUP.qmd`, «Jupyter Notebook, Spyder y VS Code» y «Convención de Código del Curso»).
 
-## S09 — Segmentación semántica y de instancias
+## S09 — Segmentación Semántica y Segmentación de Instancias
 
 **Fuente:** `modulos/modulo4/sesion9.qmd` — «9.1 De cajas a máscaras: tres tipos de segmentación», «Práctica guiada (Laboratorio)» (pasos 1–6), «Práctica independiente / Desafío Anti-IA» y «Autoevaluación formativa».
 
@@ -20,7 +20,7 @@ La práctica guiada de S09 y el laboratorio L07 usan generadores, entradas y pé
 | Desafío: seguimiento del entrenamiento | Gráficas de entrenamiento | Identifica configuraciones y permite comparar la evolución bajo el mismo protocolo. | No indicado |
 | Desafío: errores y conclusión | Análisis visual y recomendación en el cuaderno | Muestra 3 casos que empeoran y 2 que mejoran; relaciona el patrón con la modificación y justifica la elección considerando parámetros o tiempo por época. | No indicado |
 
-## S10 — Seguimiento de objetos en video
+## S10 — Object Tracking y Video Analytics
 
 **Fuente:** `modulos/modulo4/sesion10.qmd` — «10.6 Métricas de seguimiento (MOT)», «Práctica guiada (Laboratorio)» (pasos 1–7), «Práctica independiente / Desafío Anti-IA» y «Autoevaluación formativa».
 
@@ -38,13 +38,13 @@ La práctica guiada de S09 y el laboratorio L07 usan generadores, entradas y pé
 | Desafío: evaluación | Tabla de métricas por configuración | Al menos 3 pares `(iou_thresh, max_age)`; compara MOTA, FN, FP e IDSW con IoU de evaluación de 0,5 y contrasta el conteo por sentido con el real. | No indicado |
 | Desafío: diagnóstico | Informe de máximo 1 página | Localiza una pérdida de identidad; explica qué aportarían la apariencia o la asociación en dos etapas y discute `max_age` alto con `iou_thresh` bajo. | No indicado |
 
-## S11 — Vision Transformers y atención
+## S11 — Vision Transformers y Modelos Modernos de Visión Artificial
 
 **Fuente:** `modulos/modulo5/sesion11.qmd` — «11.3 Vision Transformer (ViT)», «Práctica guiada (Laboratorio)» (pasos 1–6), «Práctica independiente / Desafío Anti-IA» y «Autoevaluación formativa».
 
 **Ejemplo y práctica:** Clasifica círculos, cuadrados y triángulos sintéticos de 32 × 32 con color y posición variables. Empieza con 3 tokens de dimensión 4: comprueba que cada fila de atención suma 1. Luego divide la imagen en parches de 8 × 8, inspecciona los 16 tokens antes de añadir `[CLS]` y verifica que el mini-ViT devuelve un logit por clase. Entrena y compara las curvas de validación con `ShapeCNN` sobre los mismos datos. Separa este experimento de la comparación de latencia en CPU de ViT y ResNet preentrenados: etiqueta el accuracy@1 de los metadatos como publicado para esos pesos, no como una medición propia.
 
-**Discrepancia de la guía:** `benchmark` declara un argumento `preprocess` que la llamada del paso 6 omite. No tomes ese bloque como un benchmark ejecutable sin revisar su interfaz y las entradas compatibles con cada conjunto de pesos. L09 se comparte con S12; no sustituye este desafío.
+**Preparación de entradas:** en el paso 6 actualizado del eBook, `benchmark` recibe `weights.transforms()` de cada variante. Aplica esa transformación a la misma imagen RGB antes de medir, porque no todos los pesos esperan la misma resolución. L09 se comparte con S12; no sustituye este desafío.
 
 **Matriz de entrega:**
 
@@ -58,7 +58,7 @@ La práctica guiada de S09 y el laboratorio L07 usan generadores, entradas y pé
 | Desafío: visualización | Curva de accuracy frente al tamaño del entrenamiento y gráfico para el informe | Identifica modelos y tamaños de entrenamiento; la consigna propone como ejemplo 10 %, 25 %, 50 % y 100 %. | No indicado |
 | Desafío: interpretación | Informe de máximo 1 página, con tabla y al menos un gráfico | Usa tus resultados para discutir el sesgo inductivo y el coste cuadrático de la atención; considera la entrada de 512 × 512 con parches de 16 × 16. | No indicado |
 
-## S12 — Visión multimodal con CLIP y BLIP
+## S12 — IA Multimodal y Aplicaciones Avanzadas de Computer Vision
 
 **Fuente:** `modulos/modulo5/sesion12.qmd` — «12.5 Extracción documental: OCR, layout y validación», «Práctica guiada (Laboratorio)» (pasos 1–6 y preguntas de reflexión), «Práctica independiente / Desafío Anti-IA» y «Autoevaluación formativa».
 

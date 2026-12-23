@@ -8,7 +8,7 @@ Usa la práctica guiada para comprobar el flujo y el desafío independiente para
 
 **Ejemplo y práctica:** Adapta ResNet-18 y MobileNetV3-Small a camisetas, pantalones y zapatillas de FashionMNIST. Prepara entradas de 64 × 64, tres canales y normalización de ImageNet. Entrena primero la cabeza, comprueba qué parámetros son entrenables y compara con ResNet-18 tras descongelar `layer4`. Contrasta el ajuste parcial con y sin tasas de aprendizaje separadas. Repite la medición de latencia con lote de una imagen y usa la tabla para discutir el escenario de CPU con presupuesto inferior a 15 ms por imagen, sin dar por hecho que alguna configuración lo cumple.
 
-**Para el cuaderno:** El paso 1 toma validación y prueba del mismo subconjunto original de FashionMNIST con muestreos que no excluyen índices entre sí. Antes de usar la demostración como benchmark, comprueba que `train`, `val` y `test` no compartan ejemplos. L04 tiene un problema de solapamiento distinto; no traslades sus particiones sin revisarlas. El reloj de S05 tampoco sincroniza CUDA como sí lo hace el de L04: no compares esas latencias sin verificar que el trabajo en GPU haya terminado.
+**Para el cuaderno:** el ejemplo vigente toma entrenamiento y validación de conjuntos disjuntos del entrenamiento oficial de FashionMNIST; usa transformaciones de evaluación para validar y reserva la partición oficial de prueba para el modelo elegido. En CUDA, el reloj espera al dispositivo antes y después de las pasadas medidas. L04 tiene su propio protocolo: no traslades sus particiones al desafío S05.
 
 **Matriz de entrega:**
 
@@ -16,12 +16,12 @@ Usa la práctica guiada para comprobar el flujo y el desafío independiente para
 |---|---|---|---|
 | Práctica guiada y autoevaluación | Registro de las configuraciones y reflexión | Distingues la cabeza entrenable del extractor congelado y explicas el compromiso entre exactitud y costo al descongelar la última etapa. | Formativa |
 | Diseñar la comparación | Cuaderno con el código del protocolo | Tarea con al menos 5 clases y 100 imágenes reales o de un dataset público pequeño; al menos 3 backbones preentrenados de `torchvision`; mismo dispositivo, tamaño de imagen, calentamiento, repeticiones, métrica de latencia y split de evaluación. | No indicado |
-| Medir extracción de características | Tabla comparativa | Para cada backbone: parámetros totales y entrenables, tamaño de pesos en MB, media y desviación estándar de la latencia en ms/imagen y exactitud en prueba, medidos con el protocolo propio. | No indicado |
+| Medir extracción de características | Tabla comparativa | Para cada backbone: parámetros totales y entrenables, tamaño de pesos en MB, media y desviación estándar de la latencia en ms/imagen y exactitud en validación, medidos con el protocolo propio. | No indicado |
 | Contrastar el ajuste fino | Resultados de fine-tuning parcial | Ajuste de la última etapa o bloque de los dos mejores backbones; comparación con su extracción de características y discusión de costo y riesgo de sobreajuste. | No indicado |
 | Identificar el frente de Pareto | Gráfica de exactitud frente a latencia | Señalas configuraciones dominadas y no dominadas, y justificas cuál conviene para el escenario elegido. | No indicado |
-| Sustentar la elección | Recomendación escrita de media página | Usa exactitud, latencia, tamaño, parámetros entrenables y riesgos residuales. Un ranking externo no sustituye las mediciones; justifica la búsqueda manual previa si usas AutoML o NPU search. | No indicado |
+| Sustentar la elección | Recomendación escrita de media página | Usa exactitud, latencia, tamaño, parámetros entrenables y riesgos residuales. Reporta la exactitud en prueba solo para el modelo elegido, sin usarla para revisar la decisión. Un ranking externo no sustituye las mediciones; justifica la búsqueda manual previa si usas AutoML o NPU search. | No indicado |
 
-## S06 — Detección de objetos y métricas
+## S06 — Object Detection y Reconocimiento Avanzado de Objetos
 
 **Fuente:** `modulos/modulo3/sesion6.qmd` — «6.2 Intersection over Union (IoU)», «6.3 Non-Maximum Suppression (NMS)», «Práctica guiada (Laboratorio)», «Práctica independiente / Desafío Anti-IA» y «Autoevaluación formativa».
 
@@ -37,7 +37,7 @@ Usa la práctica guiada para comprobar el flujo y el desafío independiente para
 | Evaluar el escenario ampliado | Tablas de AP por clase y mAP@0.5 y mAP@0.75 | Al menos 5 clases y 50 imágenes; una comparación numérica explica el efecto del umbral de IoU. | No indicado |
 | Examinar la peor clase | Curva precisión-recall y minianálisis de errores | Justificas qué clase requiere atención con conteos de errores de localización y de clasificación. Si usas IA para revisar, decláralo y demuestra el cálculo a mano en un caso pequeño. | No indicado |
 
-## S07 — Inferencia YOLO en imágenes y video
+## S07 — Detección de Objetos en Tiempo Real con YOLO
 
 **Fuente:** `modulos/modulo3/sesion7.qmd` — «7.8 Protocolo para medir desempeño de inferencia», «Práctica guiada (Laboratorio)», «Práctica independiente / Desafío Anti-IA» y «Autoevaluación formativa».
 
@@ -111,7 +111,7 @@ Usa la práctica guiada para comprobar el flujo y el desafío independiente para
 
 **Ejemplo y práctica:** Empieza por `bus.jpg` con `yolo11n.pt`. Comprueba que las cajas se refieren a la imagen original, dibújalas a mano y barre 4 umbrales de confianza por 3 de IoU para comparar el conteo de personas. Luego genera el video de 80 fotogramas a 20 FPS con un círculo y un rectángulo en movimiento (no es el paneo de S07). Comprueba que se pueda leer, procesa fotograma a fotograma y compara los tiempos medidos con el presupuesto de 20 FPS. En las figuras sintéticas, no presupongas detecciones de clases COCO ni errores que no se observen.
 
-**Para el cuaderno:** El reloj del paso 7 rodea la llamada al modelo, no la lectura, el dibujo ni la escritura que el texto llama latencia de extremo a extremo. Distingue ambos alcances y no uses ese cronómetro como prueba de que todo el pipeline alcanza 20 FPS. El paso 3 llama naranja al color de las personas, pero la tupla dada se aplica en BGR y no corresponde a ese color; revisa la visualización, sin convertir el tono en requisito.
+**Para el cuaderno:** En el paso 7 actualizado de L05, el cronómetro empieza antes de leer el fotograma y termina al retornar `writer.write`, después de inferir y dibujar. No incluye el cierre del codificador. No uses la latencia de inferencia sola para afirmar que el bucle de video alcanza 20 FPS. El paso 3 llama naranja al color de las personas, pero la tupla dada se aplica en BGR y no corresponde a ese color; revisa la visualización, sin convertir el tono en requisito.
 
 **Formato de entrega:** cuaderno `lab5_yolo_<tunombre>.ipynb`.
 

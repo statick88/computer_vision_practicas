@@ -1,0 +1,711 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "M00",
+      "title": "Diagnostica los canales de color",
+      "objective": "Distinguir BGR de RGB y repetir la ejecución desde cero.",
+      "prerequisites": [
+        "Python básico",
+        "cuenta de Google si se elige Colab"
+      ],
+      "ebook": {
+        "path": "SETUP.qmd",
+        "anchor": "practica-color"
+      },
+      "slide": {
+        "module": "M00",
+        "numbers": [
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "resources": {
+        "example": {
+          "path": "pilot/color_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/pilot/color_example.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "section": "Ejemplo resuelto"
+        },
+        "guided_practice": {
+          "path": "pilot/color_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/pilot/color_example.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "section": "Práctica guiada"
+        },
+        "exercise": {
+          "path": "pilot/color_exercise.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/pilot/color_exercise.ipynb",
+          "colab_status": "pending_publication_and_runtime_check"
+        },
+        "assignment_template": {
+          "path": "pilot/color_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/pilot/color_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check"
+        }
+      },
+      "labs": [],
+      "notebooklm": {
+        "title": null,
+        "status": "pending_verification"
+      },
+      "environment": {
+        "data": "Cuadrado sintético de 32 × 32 en memoria",
+        "dependencies": [
+          "numpy",
+          "opencv-python-headless",
+          "matplotlib"
+        ],
+        "gpu_required": false,
+        "tested_environment": "macOS arm64 / CPU / Python 3.9.6 / NumPy 2.0.2 / Matplotlib 3.9.4 / OpenCV 4.11.0; ejemplo completo e inicio de ejercicio y plantilla"
+      },
+      "practice_status": "pilot_local_not_colab_verified",
+      "guide": "docs/materials/foundations.md"
+    },
+    {
+      "id": "S01",
+      "title": "Fundamentos de Computer Vision y Procesamiento Inteligente de Imágenes",
+      "objective": "Interpretar canales y preparar el procesamiento clásico de imágenes.",
+      "prerequisites": [
+        "M00"
+      ],
+      "ebook": {
+        "path": "modulos/modulo1/sesion1.qmd",
+        "section": "Práctica guiada (Laboratorio)"
+      },
+      "slide": {
+        "module": "M01",
+        "numbers": [
+          3,
+          5,
+          6
+        ]
+      },
+      "resources": {
+        "example": {
+          "path": "pilot/color_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/pilot/color_example.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "section": "Ejemplo resuelto"
+        },
+        "guided_practice": {
+          "path": "pilot/color_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/pilot/color_example.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "section": "Práctica guiada"
+        },
+        "exercise": {
+          "path": "pilot/color_exercise.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/pilot/color_exercise.ipynb",
+          "colab_status": "pending_publication_and_runtime_check"
+        },
+        "session_template": {
+          "path": "pilot/shape_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/pilot/shape_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check"
+        }
+      },
+      "labs": [
+        "L01"
+      ],
+      "notebooklm": {
+        "title": "De los canales de color a una máscara",
+        "status": "cited_in_ebook_not_verified_in_notebooklm"
+      },
+      "environment": {
+        "bridge": {
+          "data": "Cuadrado sintético de 32 × 32 en memoria",
+          "dependencies": [
+            "numpy",
+            "opencv-python-headless",
+            "matplotlib"
+          ],
+          "gpu_required": false,
+          "tested_environment": "macOS arm64 / CPU / Python 3.9.6 / NumPy 2.0.2 / Matplotlib 3.9.4 / OpenCV 4.11.0; ejemplo completo e inicio de ejercicio y plantilla"
+        },
+        "independent_assignment": {
+          "data": "Escenas sintéticas generadas por el estudiante",
+          "dependencies": [
+            "numpy",
+            "opencv-python-headless",
+            "matplotlib"
+          ],
+          "gpu_required": false,
+          "tested_environment": "macOS arm64 / CPU / Python 3.9.6 / NumPy 2.0.2 / Matplotlib 3.9.4 / OpenCV 4.11.0; solo inicio de plantilla"
+        }
+      },
+      "notes": "El ejemplo y el ejercicio cubren el puente de color, no todo el flujo de cuatro objetos ni la evaluación independiente.",
+      "practice_status": "pilot_local_not_colab_verified",
+      "guide": "docs/materials/foundations.md"
+    },
+    {
+      "id": "L01",
+      "title": "Lab 1 — Fundamentos de OpenCV",
+      "objective": "Comparar segmentación, filtrado y selección por color con evidencia.",
+      "prerequisites": [
+        "S01"
+      ],
+      "ebook": {
+        "path": "lab-practicos/1_opencv_fundamentos.qmd",
+        "section": "Entregables y rúbrica"
+      },
+      "slide": {
+        "module": "M01",
+        "numbers": [
+          7
+        ]
+      },
+      "resources": {
+        "assignment_template": {
+          "path": "pilot/lab01_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/pilot/lab01_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check"
+        }
+      },
+      "labs": [],
+      "notebooklm": {
+        "title": null,
+        "status": "pending_verification",
+        "review_reference": "S01"
+      },
+      "environment": {
+        "data": "Imagen sintética y una imagen real propia; no se distribuye un dataset",
+        "dependencies": [
+          "numpy",
+          "opencv-python-headless",
+          "matplotlib"
+        ],
+        "gpu_required": false,
+        "tested_environment": "macOS arm64 / CPU / Python 3.9.6 / NumPy 2.0.2 / Matplotlib 3.9.4 / OpenCV 4.11.0; solo inicio de plantilla"
+      },
+      "practice_status": "pilot_local_not_colab_verified",
+      "guide": "docs/materials/foundations.md"
+    },
+    {
+      "id": "S02",
+      "title": "Extracción de características y correspondencias",
+      "ebook": {
+        "path": "modulos/modulo1/sesion2.qmd"
+      },
+      "prerequisites": [],
+      "resources": {
+        "example": {
+          "path": "session02-feature-matching/feature_matching.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session02-feature-matching/feature_matching.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10238
+        },
+        "guided_practice": {
+          "path": "session02-feature-matching/feature_matching.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session02-feature-matching/feature_matching.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10238
+        },
+        "exercise": {
+          "path": "session02-feature-matching/matching_exercise.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session02-feature-matching/matching_exercise.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10238
+        },
+        "session_template": {
+          "path": "session02-feature-matching/matching_challenge_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session02-feature-matching/matching_challenge_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10238
+        }
+      },
+      "labs": [
+        "L02"
+      ],
+      "practice_status": "local_notebooks_opened_in_colab_not_executed",
+      "notebooklm": {
+        "status": "pending_verification"
+      },
+      "guide": "docs/materials/foundations.md"
+    },
+    {
+      "id": "S03",
+      "title": "Redes y descenso de gradiente",
+      "ebook": {
+        "path": "modulos/modulo2/sesion3.qmd"
+      },
+      "prerequisites": [],
+      "resources": {
+        "example": {
+          "path": "session03-gradient-descent/gradient_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session03-gradient-descent/gradient_example.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10238
+        },
+        "exercise": {
+          "path": "session03-gradient-descent/gradient_exercise.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session03-gradient-descent/gradient_exercise.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10238
+        },
+        "session_template": {
+          "path": "session03-gradient-descent/network_challenge_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session03-gradient-descent/network_challenge_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10238
+        }
+      },
+      "labs": [
+        "L03"
+      ],
+      "practice_status": "local_notebooks_opened_in_colab_not_executed",
+      "notebooklm": {
+        "status": "pending_verification"
+      },
+      "guide": "docs/materials/foundations.md",
+      "notes": "El ejemplo escalar introduce el descenso de gradiente; no sustituye la práctica guiada de red de dos capas ni L03."
+    },
+    {
+      "id": "S04",
+      "title": "Diseño y entrenamiento de CNN",
+      "ebook": {
+        "path": "modulos/modulo2/sesion4.qmd"
+      },
+      "prerequisites": [],
+      "resources": {
+        "example": {
+          "path": "session04-cnn/cnn_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session04-cnn/cnn_example.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10234
+        },
+        "guided_practice": {
+          "path": "session04-cnn/cnn_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session04-cnn/cnn_example.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10234
+        },
+        "session_template": {
+          "path": "session04-cnn/cnn_challenge_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session04-cnn/cnn_challenge_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10234
+        }
+      },
+      "labs": [
+        "L03"
+      ],
+      "practice_status": "local_notebooks_opened_in_colab_not_executed",
+      "notebooklm": {
+        "status": "pending_verification"
+      },
+      "guide": "docs/materials/foundations.md",
+      "notes": "Se verificaron bloques de preparación de datos en Jupyter; arquitectura, entrenamiento y evaluación no probados. El desafío de S04 no sustituye L03."
+    },
+    {
+      "id": "S05",
+      "title": "Transferencia de aprendizaje y ajuste fino",
+      "ebook": {
+        "path": "modulos/modulo2/sesion5.qmd"
+      },
+      "prerequisites": [],
+      "resources": {
+        "example": {
+          "path": "session05-transfer-learning/transfer_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session05-transfer-learning/transfer_example.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10241
+        },
+        "guided_practice": {
+          "path": "session05-transfer-learning/transfer_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session05-transfer-learning/transfer_example.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10241
+        },
+        "session_template": {
+          "path": "session05-transfer-learning/transfer_challenge_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session05-transfer-learning/transfer_challenge_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10241
+        }
+      },
+      "labs": [
+        "L04"
+      ],
+      "practice_status": "local_notebooks_opened_in_colab_not_executed",
+      "notebooklm": {
+        "status": "pending_verification"
+      },
+      "guide": "docs/materials/detection.md",
+      "notes": "Particiones probadas con etiquetas sintéticas; entrenamiento no ejecutado. La tarea independiente no sustituye L04."
+    },
+    {
+      "id": "S06",
+      "title": "Detección de objetos y métricas",
+      "ebook": {
+        "path": "modulos/modulo3/sesion6.qmd"
+      },
+      "prerequisites": [],
+      "resources": {
+        "session_template": {
+          "path": "session06-detection-metrics/detection_metrics_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session06-detection-metrics/detection_metrics_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "preparation_executed_without_student_todos",
+          "evidence_reference": 10243
+        }
+      },
+      "labs": [],
+      "practice_status": "local_notebook_preparation_verified_in_colab",
+      "notebooklm": {
+        "status": "pending_verification"
+      },
+      "guide": "docs/materials/detection.md",
+      "notes": "Plantilla del desafío sin laboratorio independiente. Preparación verificada en Jupyter y Colab: 50 imágenes, cinco clases y umbrales 0.50/0.75. TODO intactos."
+    },
+    {
+      "id": "S07",
+      "title": "Inferencia YOLO en imágenes y video",
+      "ebook": {
+        "path": "modulos/modulo3/sesion7.qmd"
+      },
+      "prerequisites": [],
+      "resources": {
+        "session_template": {
+          "path": "session07-yolo-inference/yolo_video_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session07-yolo-inference/yolo_video_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10244
+        }
+      },
+      "labs": [
+        "L05"
+      ],
+      "practice_status": "local_notebooks_opened_in_colab_not_executed",
+      "notebooklm": {
+        "status": "pending_verification"
+      },
+      "guide": "docs/materials/detection.md",
+      "notes": "Preparación de 12 combinaciones comprobada en Jupyter; sin mediciones YOLO ni ejecución en Colab."
+    },
+    {
+      "id": "S08",
+      "title": "Entrenamiento YOLO con datos propios",
+      "ebook": {
+        "path": "modulos/modulo3/sesion8.qmd"
+      },
+      "prerequisites": [],
+      "resources": {
+        "session_template": {
+          "path": "session08-custom-yolo/yolo_custom_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session08-custom-yolo/yolo_custom_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10248
+        }
+      },
+      "labs": [
+        "L06"
+      ],
+      "practice_status": "local_notebooks_opened_in_colab_not_executed",
+      "notebooklm": {
+        "status": "pending_verification"
+      },
+      "guide": "docs/materials/detection.md",
+      "notes": "La plantilla declara train/val/test. Preparación comprobada en Jupyter, sin entrenamiento ni ejecución confirmada en Colab."
+    },
+    {
+      "id": "S09",
+      "title": "Segmentación semántica y de instancias",
+      "ebook": {
+        "path": "modulos/modulo4/sesion9.qmd"
+      },
+      "prerequisites": [],
+      "resources": {
+        "session_template": {
+          "path": "session09-semantic-segmentation/segmentation_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session09-semantic-segmentation/segmentation_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10250
+        }
+      },
+      "labs": [
+        "L07"
+      ],
+      "practice_status": "local_notebooks_opened_in_colab_not_executed",
+      "notes": "Preparación comprobada en Jupyter; no se verificó ejecución en Colab. La plantilla del desafío no sustituye el laboratorio L07 fijado.",
+      "notebooklm": {
+        "status": "pending_verification"
+      },
+      "guide": "docs/materials/multimodal.md"
+    },
+    {
+      "id": "S10",
+      "title": "Seguimiento de objetos en video",
+      "ebook": {
+        "path": "modulos/modulo4/sesion10.qmd"
+      },
+      "prerequisites": [],
+      "resources": {
+        "session_template": {
+          "path": "session10-object-tracking/tracking_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session10-object-tracking/tracking_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "preparation_executed_without_student_todos",
+          "evidence_reference": 10253
+        }
+      },
+      "labs": [
+        "L08"
+      ],
+      "practice_status": "local_notebook_preparation_verified_in_colab",
+      "notebooklm": {
+        "status": "pending_verification"
+      },
+      "guide": "docs/materials/multimodal.md",
+      "notes": "Preparación en Colab: 110 fotogramas, línea vertical en x=160 y oclusión en t=20–27. TODO intactos; desafío no ejecutado."
+    },
+    {
+      "id": "S11",
+      "title": "Vision Transformers y atención",
+      "ebook": {
+        "path": "modulos/modulo5/sesion11.qmd"
+      },
+      "prerequisites": [],
+      "resources": {
+        "session_template": {
+          "path": "session11-vision-transformer/vit_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session11-vision-transformer/vit_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "not_uploaded",
+          "evidence_reference": 10261
+        }
+      },
+      "labs": [
+        "L09"
+      ],
+      "practice_status": "local_notebook_preparation_verified_in_jupyter",
+      "notebooklm": {
+        "status": "pending_verification"
+      },
+      "guide": "docs/materials/multimodal.md",
+      "notes": "Preparación comprobada en Jupyter: 90 imágenes, tres clases, 16 parches y 17 tokens incluido CLS. Cuatro TODO intactos; no se cargó en Colab."
+    },
+    {
+      "id": "S12",
+      "title": "Visión multimodal con CLIP y BLIP",
+      "ebook": {
+        "path": "modulos/modulo5/sesion12.qmd"
+      },
+      "prerequisites": [],
+      "resources": {
+        "session_template": {
+          "path": "session12-multimodal/multimodal_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/session12-multimodal/multimodal_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "not_uploaded"
+        }
+      },
+      "labs": [
+        "L09"
+      ],
+      "practice_status": "local_notebook_preparation_verified_in_jupyter",
+      "notebooklm": {
+        "status": "pending_verification"
+      },
+      "guide": "docs/materials/multimodal.md",
+      "notes": "Plantilla de extracción y validación de facturas; preparación probada en Jupyter, sin resolver los TODO."
+    },
+    {
+      "id": "L02",
+      "title": "Características y correspondencias",
+      "ebook": {
+        "path": "lab-practicos/2_caracteristicas_matching.qmd"
+      },
+      "prerequisites": [
+        "S02"
+      ],
+      "resources": {
+        "assignment_template": {
+          "path": "lab02-feature-matching/lab02_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/lab02-feature-matching/lab02_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10238
+        }
+      },
+      "labs": [],
+      "practice_status": "local_notebooks_opened_in_colab_not_executed",
+      "guide": "docs/materials/foundations.md"
+    },
+    {
+      "id": "L03",
+      "title": "Diseño y entrenamiento de CNN en PyTorch",
+      "ebook": {
+        "path": "lab-practicos/3_cnn_pytorch.qmd"
+      },
+      "prerequisites": [
+        "S03",
+        "S04"
+      ],
+      "resources": {
+        "assignment_template": {
+          "path": "lab03-cnn-pytorch/lab3_cnn_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/lab03-cnn-pytorch/lab3_cnn_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10234
+        }
+      },
+      "labs": [],
+      "practice_status": "local_notebooks_opened_in_colab_not_executed",
+      "guide": "docs/materials/foundations.md"
+    },
+    {
+      "id": "L04",
+      "title": "Transferencia y ajuste fino con torchvision",
+      "ebook": {
+        "path": "lab-practicos/4_transfer_learning.qmd"
+      },
+      "prerequisites": [
+        "S05"
+      ],
+      "resources": {
+        "assignment_template": {
+          "path": "lab04-transfer-learning/lab4_transfer_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/lab04-transfer-learning/lab4_transfer_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "preparation_executed_without_student_todos",
+          "evidence_reference": 10241
+        }
+      },
+      "labs": [],
+      "practice_status": "local_notebook_preparation_verified_in_colab",
+      "guide": "docs/materials/detection.md",
+      "notes": "Dos celdas de preparación probadas en una copia de Colab con FashionMNIST: 750/120/240 y train/val disjuntos. TODO sin resolver."
+    },
+    {
+      "id": "L05",
+      "title": "Inferencia con YOLO",
+      "ebook": {
+        "path": "lab-practicos/5_yolo_inferencia.qmd"
+      },
+      "prerequisites": [
+        "S07"
+      ],
+      "resources": {
+        "assignment_template": {
+          "path": "lab05-yolo-inference/lab5_yolo_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/lab05-yolo-inference/lab5_yolo_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10244
+        }
+      },
+      "labs": [],
+      "practice_status": "local_notebooks_opened_in_colab_not_executed",
+      "guide": "docs/materials/detection.md",
+      "notes": "Preparación comprobada para 80 fotogramas a 20 FPS; no se midió la latencia real."
+    },
+    {
+      "id": "L06",
+      "title": "Entrenamiento YOLO con datos personalizados",
+      "ebook": {
+        "path": "lab-practicos/6_yolo_custom.qmd"
+      },
+      "prerequisites": [
+        "S08"
+      ],
+      "resources": {
+        "assignment_template": {
+          "path": "lab06-custom-yolo/lab6_yolo_custom_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/lab06-custom-yolo/lab6_yolo_custom_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "opened_from_local_upload_not_executed",
+          "evidence_reference": 10248
+        }
+      },
+      "labs": [],
+      "practice_status": "local_notebooks_opened_in_colab_not_executed",
+      "guide": "docs/materials/detection.md",
+      "notes": "La plantilla declara train/val. Preparación comprobada en Jupyter, sin entrenamiento ni ejecución confirmada en Colab."
+    },
+    {
+      "id": "L07",
+      "title": "Segmentación semántica con U-Net",
+      "ebook": {
+        "path": "lab-practicos/7_segmentacion_unet.qmd"
+      },
+      "prerequisites": [
+        "S09"
+      ],
+      "resources": {},
+      "labs": [],
+      "practice_status": "existing_pinned_notebook",
+      "legacy_notebook": "lab07-segmentacion-unet/lab07.ipynb",
+      "ebook_pinned_revision": "21bf74bceafcb5e214b42b7a857b318eba8d43fb",
+      "guide": "docs/materials/multimodal.md"
+    },
+    {
+      "id": "L08",
+      "title": "Seguimiento y análisis de video",
+      "ebook": {
+        "path": "lab-practicos/8_tracking_video.qmd"
+      },
+      "prerequisites": [
+        "S10"
+      ],
+      "resources": {
+        "assignment_template": {
+          "path": "lab08-tracking-video/lab8_tracking_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/lab08-tracking-video/lab8_tracking_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "preparation_executed_without_student_todos",
+          "evidence_reference": 10253
+        }
+      },
+      "labs": [],
+      "practice_status": "local_notebook_preparation_verified_in_colab",
+      "guide": "docs/materials/multimodal.md",
+      "notes": "Preparación en Colab: 120 fotogramas, 480 cajas de referencia y línea vertical en x=320. TODO intactos; desafío no ejecutado."
+    },
+    {
+      "id": "L09",
+      "title": "Vision Transformers e IA multimodal",
+      "ebook": {
+        "path": "lab-practicos/9_vit_multimodal.qmd"
+      },
+      "prerequisites": [
+        "S11",
+        "S12"
+      ],
+      "resources": {
+        "assignment_template": {
+          "path": "lab09-vit-multimodal/lab9_multimodal_submission.ipynb",
+          "colab_url": "https://colab.research.google.com/github/statick88/computer_vision_practicas/blob/main/lab09-vit-multimodal/lab9_multimodal_submission.ipynb",
+          "colab_status": "pending_publication_and_runtime_check",
+          "colab_upload_status": "not_uploaded"
+        }
+      },
+      "labs": [],
+      "practice_status": "local_notebook_preparation_verified_in_jupyter",
+      "guide": "docs/materials/multimodal.md",
+      "notes": "Una plantilla para S11 y S12; preparación probada en Jupyter, sin ejecutar modelos ni resolver los TODO."
+    }
+  ],
+  "coverage_index": "docs/coverage.md",
+  "colab_note": "Los enlaces apuntan al destino previsto en main; no se probaron de forma remota.",
+  "ebook_link_note": "Solo se consigna un ancla explícita verificada; para los otros capítulos se usa el encabezado exacto, pendiente de render de Quarto."
+}
